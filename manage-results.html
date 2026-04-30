@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Results</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:#f4f7f6;
+}
+
+.main-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+#sidebar{
+    width:260px;
+    background:darkblue;
+    color:white;
+}
+
+.sidebar-header{
+    background:lightblue;
+    padding:10px 15px;
+}
+
+.sidebar-header img{
+    width:60px;
+}
+
+#sidebar ul{
+    list-style:none;
+    padding:10px;
+}
+
+#sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+}
+
+#sidebar ul li:hover{
+    background:blue;
+}
+
+
+#content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+
+.top-navbar{
+    background:white;
+    height:60px;
+    padding:0 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid orange;
+}
+
+.admin-profile{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    position:relative;
+    cursor:pointer;
+}
+
+.admin-profile img{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+.dropdown-menu-custom{
+    display:none;
+    position:absolute;
+    top:45px;
+    right:0;
+    background:white;
+    border:1px solid #ccc;
+    width:170px;
+}
+
+.admin-profile:hover .dropdown-menu-custom{
+    display:block;
+}
+
+.dropdown-menu-custom a{
+    display:block;
+    padding:8px;
+    text-decoration:none;
+    color:black;
+}
+
+.dropdown-menu-custom a:hover{
+    background:#eee;
+}
+
+
+.page-body{
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+}
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+
+.top-controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.table-bottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.table-bottom span{
+    border:1px solid #ccc;
+    padding:4px 8px;
+    margin:0 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <img src="images/suza.png">
+    </div>
+
+    <ul>
+        <li><a href="#">📊 Dashboard</a></li>
+        <li><a href="#">👥 Manage Users</a></li>
+        <li><a href="#">👨‍🏫 Manage Instructors</a></li>
+        <li><a href="#">👩‍🎓 Manage Students</a></li>
+        <li><a href="#">📚 Manage Courses</a></li>
+        <li><a href="#" style="background:blue;">📝 Manage Results</a></li>
+        <li><a href="#">📅 Manage Allocations</a></li>
+    </ul>
+</nav>
+
+
+<div id="content">
+
+
+<div class="top-navbar">
+    <button style="background:blue;color:white;border:none;padding:5px 10px;">☰</button>
+
+    <div class="admin-profile">
+        Admin Name
+        <img src="images/profile.png">
+
+        <div class="dropdown-menu-custom">
+            <a href="#">🔑 Change Password</a>
+            <a href="#">📝 Change Profile</a>
+            <a href="#">🚪 Logout</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-body">
+
+<h4>Manage Results</h4>
+
+
+<div class="row mb-3">
+    <div class="col-md-3">
+        <select class="form-control">
+            <option>2024</option>
+            <option>2023</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select class="form-control">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-primary">Filter</button>
+    </div>
+</div>
+
+
+<div class="top-controls">
+    <div>
+        Show 
+        <select>
+            <option>10</option>
+            <option>25</option>
+        </select> entries
+    </div>
+
+    <div>
+        Search: <input type="text">
+    </div>
+</div>
+
+<div class="card">
+
+<table>
+<thead>
+<tr>
+    <th>Instructor</th>
+    <th>Course</th>
+    <th>Year</th>
+    <th>Semester</th>
+    <th>View Results</th>
+    <th>Upload Results</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Dr. John Doe</td>
+<td>CS101-Introduction to Computer science</td>
+<td>2024</td>
+<td>1</td>
+<td><button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewModal">View</button></td>
+<td><button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button></td>
+</tr>
+</tbody>
+</table>
+
+<div class="table-bottom">
+    <div>Showing 1 to 1 of 1 entries</div>
+
+    <div>
+        Previous
+        <span>1</span>
+        Next
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<footer style="text-align:center;font-size:12px;color:gray;">
+@ 2025 SUZA System | Version 1.0.2
+</footer>
+
+</div>
+</div>
+
+
+<div class="modal fade" id="uploadModal">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Upload Results</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<table class="table">
+<tr>
+<th>Reg No</th>
+<th>Coursework</th>
+<th>Exam</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>12345</td>
+<td><input type="number" class="form-control"></td>
+<td><input type="number" class="form-control"></td>
+<td><button class="btn btn-primary btn-sm">Save</button></td>
+</tr>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="viewModal">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>View Results</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<table class="table">
+<tr>
+<th>Registration No</th>
+<th>Coursework</th>
+<th>Exam Score</th>
+<th>Total Score</th>
+<th>Grade</th>
+</tr>
+
+<tr>
+<td>12345</td>
+<td>75</td>
+<td>80</td>
+<td>155</td>
+<td>A</td>
+</tr>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

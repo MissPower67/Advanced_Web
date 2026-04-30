@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Students</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:#f4f7f6;
+}
+
+
+.main-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+
+#sidebar{
+    width:260px;
+    background:darkblue;
+    color:white;
+}
+
+.sidebar-header{
+    background:lightblue;
+    padding:10px 15px;
+}
+
+.sidebar-header img{
+    width:60px;
+}
+
+#sidebar ul{
+    list-style:none;
+    padding:10px;
+}
+
+#sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+}
+
+#sidebar ul li:hover{
+    background:blue;
+}
+
+
+#content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+
+.top-navbar{
+    background:white;
+    height:60px;
+    padding:0 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid orange;
+}
+
+.admin-profile{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    position:relative;
+    cursor:pointer;
+}
+
+.admin-profile img{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+.dropdown-menu-custom{
+    display:none;
+    position:absolute;
+    top:45px;
+    right:0;
+    background:white;
+    border:1px solid #ccc;
+    width:170px;
+}
+
+.admin-profile:hover .dropdown-menu-custom{
+    display:block;
+}
+
+.dropdown-menu-custom a{
+    display:block;
+    padding:8px;
+    text-decoration:none;
+    color:black;
+}
+
+.dropdown-menu-custom a:hover{
+    background:rgb(238, 238, 238);
+}
+
+
+.page-body{
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+}
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:10px;
+    border-bottom:1px solid rgb(221, 221, 221);
+}
+
+
+.top-controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+
+.table-bottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.table-bottom span{
+    border:1px solid rgb(204, 204, 204);
+    padding:4px 8px;
+    margin:0 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <img src="images/suza.png">
+    </div>
+
+    <ul>
+        <li><a href="#">📊 Dashboard</a></li>
+        <li><a href="#">👥 Manage Users</a></li>
+        <li><a href="#">👨‍🏫 Manage Instructors</a></li>
+        <li><a href="#">👩‍🎓 Manage Students</a></li>
+        <li><a href="#">📚 Manage Courses</a></li>
+        <li><a href="#">📝 Manage Results</a></li>
+        <li><a href="#">📅 Manage Allocations</a></li>
+    </ul>
+</nav>
+
+
+<div id="content">
+
+
+<div class="top-navbar">
+    <button style="background:blue;color:white;border:none;padding:5px 10px;">☰</button>
+
+    <div class="admin-profile">
+        Admin Name
+        <img src="images/profile.png">
+
+        <div class="dropdown-menu-custom">
+            <a href="#">🔑 Change Password</a>
+            <a href="#">📝 Change Profile</a>
+            <a href="#">🚪 Logout</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-body">
+
+<h4>Manage Students</h4>
+
+<button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+    + Add New Student
+</button>
+
+
+<div class="top-controls">
+    <div>
+        Show 
+        <select>
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+        </select> entries
+    </div>
+
+    <div>
+        Search: <input type="text">
+    </div>
+</div>
+
+<div class="card">
+
+<table>
+<thead>
+<tr>
+    <th>Reg Number</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Sex</th>
+    <th>Date of Birth</th>
+    <th>Program</th>
+    <th>Year</th>
+    <th>Edit</th>
+    <th>Delete</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>STU001</td>
+<td>Alice</td>
+<td>Johnson</td>
+<td>Female</td>
+<td>2000-05-15</td>
+<td>CS</td>
+<td>3</td>
+<td><button class="btn btn-warning btn-sm">Edit</button></td>
+<td><button class="btn btn-danger btn-sm">Delete</button></td>
+<td><button class="btn btn-secondary btn-sm">Deactivated</button></td>
+</tr>
+
+<tr>
+<td>STU002</td>
+<td>Michael</td>
+<td>Smith</td>
+<td>Male</td>
+<td>1999-08-22</td>
+<td>IT</td>
+<td>2</td>
+<td><button class="btn btn-warning btn-sm">Edit</button></td>
+<td><button class="btn btn-danger btn-sm">Delete</button></td>
+<td><button class="btn btn-secondary btn-sm">Deactivated</button></td>
+</tr>
+
+<tr>
+<td>STU003</td>
+<td>Sarah</td>
+<td>Williams</td>
+<td>Female</td>
+<td>2001-03-10</td>
+<td>SE</td>
+<td>1</td>
+<td><button class="btn btn-warning btn-sm">Edit</button></td>
+<td><button class="btn btn-danger btn-sm">Delete</button></td>
+<td><button class="btn btn-success btn-sm">Activate</button></td>
+</tr>
+
+</tbody>
+</table>
+
+
+<div class="table-bottom">
+    <div>Showing 1 to 3 of 3 entries</div>
+
+    <div>
+        Previous
+        <span>1</span>
+        Next
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<footer style="text-align:center;font-size:12px;color:gray;">
+@ 2025 The State University of Zanzibar | Version 1.0.2
+</footer>
+
+</div>
+</div>
+
+
+<div class="modal fade" id="addStudentModal">
+<div class="modal-dialog">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Add New Student</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<div class="row">
+<div class="col-md-6">
+
+Registration Number
+<input type="text" class="form-control mb-2">
+
+First Name
+<input type="text" class="form-control mb-2">
+
+Last Name
+<input type="text" class="form-control mb-2">
+
+Sex
+<select class="form-control">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+Date of Birth
+<input type="date" class="form-control mb-2">
+
+Program
+<select class="form-control">
+<option>CS</option>
+<option>IT</option>
+<option>SE</option>
+</select>
+
+Year of Study
+<input type="number" class="form-control mb-2">
+
+</div>
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+<button class="btn btn-primary">Save</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

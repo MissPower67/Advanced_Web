@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, rgb(15, 32, 39), rgb(32, 58, 67), rgb(44, 83, 100));
+            height: 100vh;
+        }
+
+       body {
+            background: linear-gradient(to right, rgb(15, 32, 39), rgb(32, 58, 67), rgb(44, 83, 100));
+            height: 100vh;
+        }
+
+        .main-box {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .left-box {
+            background: rgb(28, 28, 28);
+            color: white;
+            padding: 40px;
+            a{
+                color: green;
+            }
+            
+        }
+
+
+        .right-box {
+            background: white;
+            padding: 40px;
+        }
+
+        .logo {
+            width: 80px;
+            display: block;
+            margin: 0 auto 15px;
+        }
+
+    
+        
+    </style>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="row w-75 main-box shadow-lg">
+
+        
+        <div class="col-md-6 left-box">
+            <h2 class="mb-3">Student Management System</h2>
+            <hr>
+            <p><input type="checkbox" checked >For Academic Staff? <a href="Login">Login</a> using your employee number.</p>
+            <p><input type="checkbox" checked>For Students? <a href="Login">Login</a> using registration number.</p>
+        </div>
+
+        
+        <div class="col-md-6 right-box">
+
+            
+            <img src="images/suza.png" alt="Logo" class="logo">
+
+            <form>
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Username*">
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Password*">
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input">
+                        <label class="form-check-label">Remember Me</label>
+                    </div>
+
+                    <a href="#" style="font-size: 14px;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">SIGN IN</button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

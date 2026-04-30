@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Allocations</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+body {
+    margin: 0;
+    background: rgb(244, 247, 246);
+    font-family: sans-serif;
+}
+
+.main-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+#sidebar {
+    width: 260px;
+    background: darkblue;
+    color: white;
+}
+
+.sidebar-header {
+    background: lightblue;
+    padding: 10px 15px;
+}
+
+.sidebar-header img {
+    width: 60px;
+}
+
+#sidebar ul {
+    list-style: none;
+    padding: 10px;
+}
+
+#sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+#sidebar ul li:hover {
+    background: blue;
+}
+
+
+#content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.top-navbar {
+    background: white;
+    height: 60px;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid orange;
+}
+
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    cursor: pointer;
+}
+
+.admin-profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.dropdown-menu-custom {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    width: 170px;
+}
+
+.admin-profile:hover .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-menu-custom a {
+    display: block;
+    padding: 8px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-menu-custom a:hover {
+    background: rgb(238, 238, 238);
+}
+
+
+.page-body {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+.top-controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+table {
+    width: 100%;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid rgb(221, 221, 221);
+}
+
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: gray;
+    margin-top: auto;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <img src="images/suza.png">
+    </div>
+
+    <ul>
+         <li><a href="#">📊 Dashboard</a></li>
+        <li><a href="#">👥 Manage Users</a></li>
+        <li><a href="#">👨‍🏫 Manage Instructors</a></li>
+        <li><a href="#">👩‍🎓 Manage Students</a></li>
+        <li><a href="#">📚 Manage Courses</a></li>
+        <li><a href="#">📝 Manage Results</a></li>
+        <li><a href="#">📅 Manage Allocations</a></li>
+    </ul>
+</nav>
+
+
+<div id="content">
+
+
+<div class="top-navbar">
+    <button style="background: blue; color:white; border:none; padding:5px 10px;">☰</button>
+
+    <div class="admin-profile">
+        Admin Name
+        <img src="images/profile.png">
+
+        <div class="dropdown-menu-custom">
+            <a href="#">🔑 Change Password</a>
+            <a href="#">📝 Change Profile</a>
+            <a href="#">🚪 Logout</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-body">
+
+<h5>Manage Course Allocations</h5>
+
+
+<div class="row mb-3">
+    <div class="col-md-3">
+        <label>Year</label>
+        <select class="form-control">
+            <option>2025</option>
+            <option>2026</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label>Semester</label>
+        <select class="form-control">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary">View Allocations</button>
+    </div>
+</div>
+
+
+<button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#allocationModal">
+    + Add New Allocation
+</button>
+
+<div class="top-controls">
+    <div>
+        Show 
+        <select>
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+        </select> entries
+    </div>
+
+    <div>
+        Search: <input type="text">
+    </div>
+</div>
+
+<div class="card">
+<table>
+<thead>
+<tr>
+    <th>Instructor</th>
+    <th>Course</th>
+    <th>Year</th>
+    <th>Semester</th>
+    <th>Edit</th>
+    <th>Drop</th>
+    <th>Enrolled Students</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>Dr. Smith</td>
+    <td>CSC101 - Intro to Programming</td>
+    <td>2025</td>
+    <td>1</td>
+    <td><button class="btn btn-warning btn-sm">Edit</button></td>
+    <td><button class="btn btn-danger btn-sm">Drop</button></td>
+    <td><button class="btn btn-info btn-sm">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+
+<footer>
+@ 2025 The State University of Zanzibar | Version 1.0.2
+</footer>
+
+</div>
+</div>
+
+<div class="modal fade" id="allocationModal">
+<div class="modal-dialog">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Add New Allocation</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<label>Instructor</label>
+<input type="text" class="form-control mb-2">
+
+<label>Course</label>
+<input type="text" class="form-control mb-2">
+
+<label>Year</label>
+<input type="number" class="form-control mb-2">
+
+<label>Semester</label>
+<select class="form-control mb-2">
+<option>1</option>
+<option>2</option>
+</select>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+<button class="btn btn-primary">Save Allocation</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
